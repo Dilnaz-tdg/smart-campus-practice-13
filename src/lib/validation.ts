@@ -48,7 +48,7 @@ export function checkAvailability(
     return {
       available: false,
       reasonCode: "too_long",
-      reason: "Bookings cannot exceed 120 minutes.",
+      reason: "Bookings cannot exceed 120 minutes. Please enter a duration between 1 and 120 minutes.",
     };
   }
 
