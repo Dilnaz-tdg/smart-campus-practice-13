@@ -249,3 +249,27 @@ describe("checkAvailability", () => {
     expect(ROOMS).toStrictEqual(originalRooms);
   });
 });
+describe("Regression test for improved duration feedback", () => {
+  it("T21: rejects a 121-minute request with actionable feedback and preserves booking data", () => {
+    const bookings = makeBookings();
+    const originalBookings = structuredClone(bookings);
+
+    const result = checkAvailability(
+      { start: 720, end: 841 },
+      makeRoom(),
+      bookings,
+      CURRENT_TIME
+    );
+
+    expect(result.available).toBe(false);
+    expect(result.reasonCode).toBe("too_long");
+
+    if (!result.available) {
+      expect(result.reason).toBe(
+        "Bookings cannot exceed 120 minutes. Please enter a duration between 1 and 120 minutes."
+      );
+    }
+
+    expect(bookings).toStrictEqual(originalBookings);
+  });
+});
