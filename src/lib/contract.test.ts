@@ -87,7 +87,7 @@ describe("Common functional contract — T1–T8", () => {
     expect(result.available).toBe(false);
     if (!result.available) {
       expect(result.reasonCode).toBe("too_long");
-      expect(result.reason).toBe("Bookings cannot exceed 120 minutes.");
+      expect(result.reason).toBe("Bookings cannot exceed 120 minutes. Please enter a duration between 1 and 120 minutes.");
     }
   });
 
@@ -203,7 +203,7 @@ describe("End-of-day and duration reason-code regressions", () => {
     expect(result.available).toBe(false);
     if (!result.available) {
       expect(result.reasonCode).toBe("too_long");
-      expect(result.reason).toBe("Bookings cannot exceed 120 minutes.");
+      expect(result.reason).toBe("Bookings cannot exceed 120 minutes. Please enter a duration between 1 and 120 minutes.");
     }
   });
 
